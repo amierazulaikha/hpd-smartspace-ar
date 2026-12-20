@@ -58,7 +58,7 @@
         </div>
 
         <div id="status" class="text-xs text-slate-300">
-            Point camera at a Hiro marker
+            Point camera at the HPD AR marker
         </div>
     </header>
 
@@ -115,7 +115,7 @@
 
     <!-- A-Frame + AR.js Scene -->
     <a-scene embedded arjs="sourceType: webcam; debugUIEnabled: false;">
-        <a-marker preset="hiro" id="ar-marker">
+        <a-marker type="pattern" url="/markers/hpd-marker.patt" id="ar-marker">
             <!-- Subtle cyan AR reticle on the marker -->
             <a-ring color="#38bdf8" radius-inner="0.65" radius-outer="0.72" rotation="-90 0 0" opacity="0.85"></a-ring>
         </a-marker>
@@ -185,13 +185,13 @@
         marker.addEventListener('markerFound', () => {
             overlay.classList.remove('hidden-hud');
             overlay.classList.add('visible-hud');
-            statusEl.textContent = 'Hiro marker detected • Active Tracking';
+            statusEl.textContent = 'HPD marker detected • Active Tracking';
         });
 
         marker.addEventListener('markerLost', () => {
             overlay.classList.remove('visible-hud');
             overlay.classList.add('hidden-hud');
-            statusEl.textContent = 'Point camera at a Hiro marker';
+            statusEl.textContent = 'Point camera at the HPD AR marker';
         });
 
         async function loadRoom(code) {
